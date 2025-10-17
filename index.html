@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音无水印提取</title>
+    <style>
+        body{margin:0;padding:20px;background:#f5f5f5;font-family: sans-serif;}
+        .box{max-width:500px;margin:0 auto;background:white;padding:25px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        h1{text-align:center;color:#333;margin-bottom:20px;font-size:22px;}
+        #link{width:100%;padding:12px;margin-bottom:15px;border:1px solid #ddd;border-radius:4px;box-sizing:border-box;}
+        .btn{width:100%;padding:12px;background:#007fff;color:white;border:none;border-radius:4px;cursor:pointer;font-size:16px;}
+        .btn:hover{background:#0066cc;}
+        #result{margin-top:20px;display:none;}
+        video{width:100%;margin:15px 0;border-radius:4px;}
+        .tip{color:#666;font-size:14px;margin-top:15px;line-height:1.6;}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>抖音视频无水印提取</h1>
+        <input type="text" id="link" placeholder="粘贴抖音视频链接">
+        <button class="btn" onclick="extract()">立即提取</button>
+        <div id="result">
+            <h3>提取成功</h3>
+            <video controls></video>
+            <button class="btn" style="background:#28a745;" onclick="download()">下载视频</button>
+        </div>
+        <div class="tip">
+            操作指引：打开抖音→选择视频→点击分享→复制链接→粘贴到上方输入框
+        </div>
+    </div>
+
+    <script>
+        let videoUrl = '';
+        function extract() {
+            const link = document.getElementById('link').value;
+            if(!link.includes('douyin.com')){alert('请输入有效抖音链接');return;}
+            // 实际使用时替换为后端接口请求
+            videoUrl = 'https://example.com/real-video.mp4'; // 模拟解析后的视频地址
+            document.querySelector('video').src = videoUrl;
+            document.getElementById('result').style.display = 'block';
+        }
+        function download() {
+            const a = document.createElement('a');
+            a.href = videoUrl;
+            a.download = '抖音无水印视频.mp4';
+            a.click();
+        }
+    </script>
+</body>
+</html>
